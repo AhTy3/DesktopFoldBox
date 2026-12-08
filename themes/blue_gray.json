@@ -1,0 +1,19 @@
+{
+    "name": "blue_gray",
+    "label": "蓝灰",
+    "bg_title": "rgba(240,244,250,235)",
+    "bg_content": "rgba(240,244,250,220)",
+    "bg_hover": "rgba(245,248,252,245)",
+    "text_primary": "#1a2332",
+    "text_secondary": "#3a4a5a",
+    "text_muted": "#7a8a9a",
+    "border_color": "rgba(180,195,215,150)",
+    "shadow_color": "rgba(60,90,130,0.10)",
+    "item_hover": "rgba(55,110,190,25)",
+    "item_selected": "rgba(55,110,190,40)",
+    "tab_bg": "rgba(55,110,190,200)",
+    "tab_text": "white",
+    "warning_bg": "rgba(230,160,20,200)",
+    "dialog_bg": "#f0f4fa",
+    "table_header": "#e4e9f0"
+}
