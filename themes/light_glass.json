@@ -1,0 +1,19 @@
+{
+    "name": "light_glass",
+    "label": "浅色玻璃",
+    "bg_title": "rgba(255,255,255,230)",
+    "bg_content": "rgba(255,255,255,210)",
+    "bg_hover": "rgba(255,255,255,245)",
+    "text_primary": "#1a2332",
+    "text_secondary": "#3a4a5a",
+    "text_muted": "#8896a6",
+    "border_color": "rgba(200,210,220,150)",
+    "shadow_color": "rgba(0,0,0,0.08)",
+    "item_hover": "rgba(74,144,217,30)",
+    "item_selected": "rgba(74,144,217,50)",
+    "tab_bg": "rgba(74,144,217,200)",
+    "tab_text": "white",
+    "warning_bg": "rgba(250,173,20,200)",
+    "dialog_bg": "white",
+    "table_header": "#f5f7fa"
+}

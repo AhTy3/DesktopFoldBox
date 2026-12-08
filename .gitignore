@@ -1,0 +1,51 @@
+__pycache__/
+*.pyc
+*.pyo
+build/
+dist/
+*.spec
+!DesktopFoldBox.spec
+*.egg-info/
+.env
+venv/
+logs/
+.DS_Store
+.idea/
+.tmp_*
+
+# pytest
+.pytest_cache/
+
+# 本地工具缓存与会话产物（Headroom / ZCode）
+.headroom/
+.zcode/
+
+# 用户运行时配置（含用户数据，不提交）
+config/
+data/
+*.bak
+*.tmp
+*.out
+
+# 项目日志（开发内部记录，不提交）
+log/
+
+# 发布压缩包（通过 GitHub Releases 分发）
+release/**/*.zip
+release/**/*.7z
+release/**/*.rar
+
+# 发布构建产物（安装包/便携版二进制，仅跟踪 release 元数据）
+release/**/installer/
+release/**/portable/
+release/**/*.exe
+
+# 构建产物（签名文件，与 exe 同级）
+*.sha256
+
+# 内部资产与本地草稿（防误提交）
+memory/
+PLANS/
+IDEA.md
+*收款二维码.*
+
