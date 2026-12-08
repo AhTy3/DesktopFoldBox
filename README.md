@@ -1,60 +1,50 @@
-# DesktopFoldBox
+# DesktopFoldBox · 桌面折叠收纳盒
 
-桌面折叠收纳盒 —— 将文件拖入盒子，自动归类整理。
+把散在 Windows 桌面上的文件按项目、用途或处理状态放进独立的盒子。常用文件留在手边，暂时用不到的盒子可以折叠。忘了文件在哪个盒子里时，用拼音或文件名就能跨盒查找。
 
-## 功能
+**[下载 Windows x64 绿色版](https://github.com/AhTy3/DesktopFoldBox/releases/latest)** · [更新日志](CHANGELOG.md) · [反馈问题](https://github.com/AhTy3/DesktopFoldBox/issues)
 
-- 收纳盒子作为独立窗口悬浮桌面
-- 拖放文件到盒子自动移动/复制
-- 抽屉模式：贴边吸附，悬停自动展开
-- 4 套主题自由切换
-- 系统托盘快速控制
+## 效果预览
 
-## 下载
+### 桌面收纳盒
 
-前往 [Releases](https://github.com/AhTy3/DesktopFoldBox/releases) 下载最新版本。
+![三个独立盒子分别显示项目资料、学习笔记和临时收件箱](docs/images/desktop-boxes.png)
 
-- **便携版 (Portable)**: 解压即用，无需安装
-- 支持 Windows 10+
+拖入文件即可整理，按住 `Ctrl` 拖入可复制。每个盒子都能独立移动、缩放、折叠，也可以设成贴边抽屉或映射到已有文件夹。
 
-## 使用
+### 跨盒搜索与悬停预览
 
-1. 运行 `DesktopFoldBox.exe`
-2. 右键盒子标题栏访问所有操作
-3. 文件拖入盒子默认移动，按住 Ctrl 拖入为复制
-4. 系统托盘图标右键可隐藏/显示所有盒子
-5. 重新打开或开机启动时保留各盒子的布局、手动展开/收起状态和展开尺寸。
-6. 在设置的「布局体验」中开启「自适应盒子大小」，文件增减时自动调整展开尺寸。默认关闭；超过当前屏幕可用区域的内容保留滚动查看。
+![输入拼音 zhoubao 后显示来自两个盒子的周报，右侧是项目周报的文本悬停预览](docs/images/search-and-preview.png)
 
-## 构建
+按 `Ctrl+Alt+F`，用文件名、拼音或首字母查找。方向键选中后按回车打开，也可以右键定位到盒子，或把搜索结果直接拖到其他应用。盒内支持悬停预览、空格快览和 `F2` 重命名。
 
-```bash
-pip install -r requirements.txt
-pyinstaller DesktopFoldBox.spec
+*预览图使用应用界面和示例文件。*
+
+## 日常怎么用
+
+| 场景 | 操作 |
+| --- | --- |
+| 临时收好桌面 | 建一个收件箱，把待处理文件先拖进去；盒子内按 `Ctrl+V` 可存入文件、截图、网址和文本。 |
+| 一键显示或收起盒子 | 按 `Ctrl+Alt+D`。快捷键被占用时，也可以通过系统托盘操作。 |
+| 找回收走的文件 | 按 `Ctrl+Alt+F` 跨盒搜索；只搜当前盒子时，直接用盒内搜索框。 |
+| 自动整理桌面 | 在设置的「归纳」页配置规则。先用「试运行预览」查看文件预计去哪，再启用自动归纳。 |
+| 固定一个常用目录 | 在盒子右键菜单选择「映射已有文件夹」，比如下载目录或当前项目目录。 |
+
+应用还支持多屏布局记忆、配置备份与恢复，以及四套主题。配置备份包含设置、盒子布局和自定义主题，盒子里的文件需要另外备份。
+
+## 下载与启动
+
+支持 Windows 10 及以上的 x64 系统。在 [发布页](https://github.com/AhTy3/DesktopFoldBox/releases/latest) 下载 Windows x64 Portable ZIP，**完整解压**后运行 `DesktopFoldBox.exe`。发布页提供 `checksum.txt` 供校验。首次启动按向导选择存储位置，再创建需要的盒子。
+
+## 从源码运行
+
+在 Windows 上安装项目依赖后运行：
+
+```powershell
+python -m pip install -r requirements.txt
+python main.py
 ```
 
-构建产物在 `dist/DesktopFoldBox/` 目录。
+用 `python scripts/build_release.py --portable-only` 构建绿色版。完成首次配置后，可运行 `python scripts/run_verify.py` 执行完整检查；单独跑测试可用 `python -m pytest`。实机验证步骤见 [Windows 验收清单](docs/windows-acceptance.md)。
 
-
-### 全局快捷键（Windows）
-
-- **Ctrl+Alt+D**：呼出或收起桌面盒子。智能模式下，临时呼出会按设置的时间自动结束。
-- **Ctrl+Alt+F**：跨盒搜索。支持文件名子串、拼音和拼音首字母。回车打开所选结果，右键可定位到盒子。
-- 若搜索热键被其他应用占用，仍可从系统托盘菜单打开「跨盒搜索」。
-
-### 桌面归纳、目录和备份
-
-- **自动归纳**：在设置的「归纳」页配置扩展名、文件名和时间规则。排除名单对所有盒子生效。首次启用时先显示试运行清单。
-- **目录映射**：在盒子右键菜单选择「映射已有文件夹」。盒子直接使用选定目录。切回默认目录后，两处目录里的文件都保留。
-- **文件网格**：选中文件后按空格预览常见图片和文本，按 F2 就地重命名。在网格空白处右键可新建文件夹或文本文档。
-- **多显示器**：布局随显示器拓扑保存和恢复。Windows 行为异常时，可在高级设置启用 Win+D 安全兼容模式。
-- **配置备份**：在高级设置导出或导入布局、应用设置与主题。导入后重启生效，自动归纳需重新启用。盒子内的文件不在备份包中。
-
-Windows 实机检查见 [验收清单](docs/windows-acceptance.md)。
-
-
-## 项目说明
-
-此仓库从 v1.1.6 开始发布源码，采用 [MIT 许可](LICENSE)。Windows 下载包在独立的下载仓库发布。
-
-运行 `python main.py` 并完成首次设置后，可以用 `python scripts/run_verify.py` 跑完整检查。仅运行测试可直接用 `python -m pytest`。
+本项目采用 [MIT 许可证](LICENSE)。
